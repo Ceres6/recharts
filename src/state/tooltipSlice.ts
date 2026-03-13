@@ -9,7 +9,10 @@ import { GraphicalItemId } from './graphicalItemsSlice';
 /**
  * One Tooltip can display multiple TooltipPayloadEntries at a time.
  */
-export type TooltipPayloadEntry = Payload<ValueType, NameType>;
+export type TooltipPayloadEntry<TValue extends ValueType = ValueType, TName extends NameType = NameType> = Payload<
+  TValue,
+  TName
+>;
 
 /**
  * So what happens is that the tooltip payload is decided based on the available data, and the dataKey.
@@ -27,7 +30,9 @@ export type TooltipEntrySettings = Omit<TooltipPayloadEntry, 'payload' | 'value'
 /**
  * This is what Tooltip renders.
  */
-export type TooltipPayload = ReadonlyArray<TooltipPayloadEntry>;
+export type TooltipPayload<TValue extends ValueType = ValueType, TName extends NameType = NameType> = ReadonlyArray<
+  TooltipPayloadEntry<TValue, TName>
+>;
 
 /**
  * null means no active index
